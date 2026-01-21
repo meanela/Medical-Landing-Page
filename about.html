@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Medical Landing Page</title>
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">    
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="js/jquery.matchHeight-min.js" type="text/javascript"></script>    
+
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&display=swap" rel="stylesheet">
+  </head>
+
+  <body>
+    
+    <div id="header"></div>
+
+    <div class="mlp_about_holder">
+        <div class="mlp_about_content">
+            <h1>About <span>Us</span></h1>
+        </div>
+    </div>
+
+
+    <div class="container mlp_margin_top_150 mlp_margin_bottom_150">
+        <div class="mlp_overlap_grid">
+            <div class="mlp_grid_img_left"></div>
+            <div class="mlp_grid_text_box">
+                <h2>Who <span>We</span> Are</h2>
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nec risus feugiat lectus risus sed ullamcorper. Auctor semper fermentum volutpat integer vel. In rhoncus elementum nunc, malesuada mi sed. Nibh est sit lobortis id semper.</p>
+            </div>
+            <div class="mlp_grid_img_right"></div>
+        </div>
+    </div>
+
+    <div id="footer"></div>
+    
+    <script> 
+    $(function(){
+        $("#header").load("header.html", function() {
+
+            const currentUrl = window.location.href;
+            const navLinks = document.querySelectorAll('.nav-link');
+
+            navLinks.forEach(link => {
+                
+                if (currentUrl.includes(link.getAttribute('href'))) {
+                    link.classList.add('active');
+                    link.setAttribute('aria-current', 'page');
+                } else {
+                    link.classList.remove('active');
+                    link.removeAttribute('aria-current');
+                }
+            });
+        });
+
+        $("#footer").load("footer.html"); 
+    });
+    </script>
+
+  </body>
+</html>
